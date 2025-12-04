@@ -1,0 +1,109 @@
+class program {
+
+    void turnright() {
+        turnleft();
+        turnleft();
+        turnleft();
+    }
+
+    void gestionarbeepers() {
+        if (nextToABeeper()) {
+            pickbeeper();
+            if (nextToABeeper()) {
+                pickbeeper();
+                if (nextToABeeper()) {
+                    pickbeeper();
+                    if (nextToABeeper()) {
+                        putbeeper();
+                        putbeeper();
+                        putbeeper();
+                    }
+                } else {
+                    putbeeper();
+                    putbeeper();
+                }
+            } else {
+                putbeeper();
+            }
+        }
+    }
+
+    void recorrerColumna() {
+        while (frontIsClear()) {
+            gestionarbeepers();
+            move();
+        }
+        gestionarbeepers();
+    }
+
+    void transicionHaciaAbajo() {
+        turnright();
+        if (frontIsClear()) {
+            move();
+            turnright();
+        }
+    }
+
+    void transicionHaciaArriba() {
+        turnleft();
+        if (frontIsClear()) {
+            move();
+            turnleft();
+        }
+    }
+
+    program() {
+        while (notFacingNorth()) {
+            turnleft();
+        }
+
+        iterate(7) {
+            recorrerColumna();
+            transicionHaciaAbajo();
+            recorrerColumna();
+            transicionHaciaArriba();
+        }
+        recorrerColumna();
+
+        while (notFacingWest()) {
+            turnleft();
+        }
+
+        iterate(11) { move(); }
+        turnleft();
+        iterate(2) { move(); }
+        turnleft();
+
+        putbeeper();
+        iterate(7) {
+            move();
+            putbeeper();
+        }
+
+        turnright();
+        iterate(8) {
+            move();
+        }
+
+        putbeeper();
+        turnright();
+        iterate(8) {
+            move();
+            putbeeper();
+        }
+
+        turnright();
+        iterate(8) {
+            move();
+            putbeeper();
+        }
+
+        turnright();
+        iterate(12) { move(); }
+        turnleft();
+        move();
+        move();
+
+        turnoff();
+    }
+}

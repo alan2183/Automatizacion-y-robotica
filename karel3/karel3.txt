@@ -1,0 +1,71 @@
+class program {
+
+    void turnright() {
+        turnleft();
+        turnleft();
+        turnleft();
+    }
+
+    void tresbeepers() {
+        if (nextToABeeper()) {
+            pickbeeper();
+            if (nextToABeeper()) {
+                pickbeeper();
+                if (nextToABeeper()) {
+                    pickbeeper();
+                    if (nextToABeeper()) {
+                        putbeeper();
+                        putbeeper();
+                        putbeeper();
+                    }
+                } else {
+                    putbeeper();
+                    putbeeper();
+                }
+            } else {
+                putbeeper();
+            }
+        }
+    }
+
+    void recorrerColumna() {
+        while (frontIsClear()) {
+            tresbeepers();
+            move();
+        }
+        tresbeepers();
+    }
+
+    void haciaAbajo() {
+        turnright();
+        if (frontIsClear()) {
+            move();
+            turnright();
+        }
+    }
+
+    void haciaArriba() {
+        turnleft();
+        if (frontIsClear()) {
+            move();
+            turnleft();
+        }
+    }
+
+    program() {
+        while (notFacingNorth()) {
+            turnleft();
+        }
+
+        iterate(7) {
+            recorrerColumna();
+            haciaAbajo();
+            recorrerColumna();
+            haciaArriba();
+        }
+
+        recorrerColumna();
+
+        turnoff();
+    }
+}
